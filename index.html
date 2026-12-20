@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F3EFE6">
+  <meta name="description" content="Muhammed Anas is a software engineer who builds fast, accessible web interfaces with clean systems underneath.">
+  <title>Muhammed Anas — Software Engineer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23FF4D24' d='M4 4h7v24H4zm11 0h13v6H15zm0 9h9v6h-9zm0 9h13v6H15z'/%3E%3C/svg%3E">
+  <script>
+    (() => {
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem('anas-theme'); } catch {}
+      const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : prefersDark ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      themeColor.content = theme === 'dark' ? '#12110F' : '#F3EFE6';
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #F3EFE6;
+      --ink: #14130F;
+      --accent: #FF4D24;
+      --accent-text: #A52A0C;
+      --muted: #555149;
+      --rule: rgba(20, 19, 15, .28);
+      --shadow: #14130F;
+      --accent-ink: #14130F;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #12110F;
+      --ink: #F2ECDF;
+      --accent: #FF6B45;
+      --accent-text: #FF8061;
+      --muted: #C2BBAD;
+      --rule: rgba(242, 236, 223, .3);
+      --shadow: #050504;
+      --accent-ink: #14130F;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--paper); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Bricolage Grotesque", sans-serif;
+      transition: background-color .18s ease, color .18s ease;
+    }
+    button, a { color: inherit; font: inherit; }
+    button { cursor: pointer; }
+    .frame { width: min(1180px, calc(100% - 56px)); margin-inline: auto; }
+    .mono, .eyebrow, .site-footer { font-family: "IBM Plex Mono", monospace; letter-spacing: .075em; text-transform: uppercase; }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 78px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mark { width: 24px; height: 24px; flex: 0 0 auto; color: var(--accent); }
+    .brand-label { font: 500 11px/1.4 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+    .header-actions { display: flex; flex: 0 0 auto; gap: 8px; }
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      background: transparent;
+      transition: color .14s ease, background-color .14s ease;
+    }
+    .icon-button:hover { color: var(--paper); background: var(--ink); }
+    .icon-button svg { width: 18px; height: 18px; }
+    :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+    :root[data-theme="dark"] :focus-visible { outline-color: var(--accent); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 22px;
+      row-gap: 34px;
+      padding-top: 28px;
+    }
+    .eyebrow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; font-weight: 500; line-height: 1.45; }
+    .index { color: var(--accent-text); }
+    :root[data-theme="dark"] .index { color: var(--accent); }
+    .hero {
+      position: relative;
+      grid-column: span 8;
+      min-width: 0;
+      min-height: 364px;
+      padding: 25px 28px 27px;
+      border: 1px solid var(--rule);
+      box-shadow: 5px 5px 0 var(--shadow);
+      overflow: hidden;
+      --spot-x: -999px;
+      --spot-y: -999px;
+      background-image:
+        radial-gradient(240px circle at var(--spot-x) var(--spot-y), color-mix(in srgb, var(--accent) 6%, transparent), transparent 72%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.035'/%3E%3C/svg%3E");
+    }
+    .hero::before, .hero::after { position: absolute; width: 13px; height: 13px; border-color: var(--accent); pointer-events: none; content: ""; }
+    .hero::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+    .hero::after { right: -1px; bottom: -1px; border-right: 2px solid; border-bottom: 2px solid; }
+    h1 {
+      max-width: 780px;
+      margin: 39px 0 0;
+      font-size: clamp(68px, 9vw, 120px);
+      font-weight: 600;
+      line-height: .79;
+      letter-spacing: -.02em;
+    }
+    h1 span { display: block; }
+    .role { margin: 24px 0 0; color: var(--muted); font: 500 12px/1.4 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .summary { max-width: 465px; margin: 17px 0 0; font-size: 18px; line-height: 1.38; text-wrap: balance; }
+
+    .currently {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      min-height: 364px;
+      padding: 26px 26px 28px;
+      color: var(--paper);
+      background: var(--ink);
+      box-shadow: 5px 5px 0 var(--shadow);
+    }
+    .currently .eyebrow { color: #E5DFD3; }
+    .currently .index { color: var(--accent); }
+    :root[data-theme="dark"] .currently .eyebrow { color: #555149; }
+    :root[data-theme="dark"] .currently .index { color: #A52A0C; }
+    .status-copy { margin: 48px 0 0; padding-left: 17px; border-left: 3px solid var(--accent); color: var(--paper); font-size: clamp(26px, 3vw, 38px); font-weight: 500; line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
+    :root[data-theme="dark"] .status-copy { border-left-color: var(--accent-text); }
+
+    .skills, .local-time { min-width: 0; padding-top: 17px; border-top: 1px solid var(--rule); }
+    .skills { grid-column: span 7; }
+    .local-time { grid-column: span 5; }
+    .section-title { margin: 0; font: 500 11px/1.45 "IBM Plex Mono", monospace; letter-spacing: .075em; text-transform: uppercase; }
+    .section-title:focus-visible { scroll-margin-top: 22px; }
+    .ledger { list-style: none; margin: 17px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+    .ledger li { display: grid; grid-template-columns: 54px 1fr; align-items: center; min-height: 53px; border-bottom: 1px solid var(--rule); font-size: 20px; }
+    .ledger .num { color: var(--accent-text); font: 500 11px/1 "IBM Plex Mono", monospace; }
+    :root[data-theme="dark"] .ledger .num { color: var(--accent); }
+    .clock { margin-top: 20px; }
+    .time-value { display: block; color: var(--ink); font: 400 clamp(35px, 4.2vw, 51px)/1.1 "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
+    .location-line { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-top: 16px; padding-top: 11px; border-top: 1px solid var(--rule); }
+    .location-line span { font: 11px/1.5 "IBM Plex Mono", monospace; }
+    .location-line .timezone { color: var(--muted); text-align: right; }
+
+    .contact {
+      grid-column: span 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-width: 0;
+      min-height: 146px;
+      padding: 24px 28px;
+      border: 1px solid var(--rule);
+      color: var(--accent-ink);
+      background: var(--accent);
+    }
+    .contact .eyebrow, .contact .index { color: var(--accent-ink); }
+    :root[data-theme="dark"] .contact .index { color: var(--accent-ink); }
+    .contact h2 { margin: 11px 0 0; font-size: clamp(27px, 3.2vw, 39px); line-height: 1; letter-spacing: -.05em; }
+    .email-link { display: inline-flex; align-items: center; min-height: 40px; margin-top: 7px; color: var(--accent-ink); font: 500 12px/1.4 "IBM Plex Mono", monospace; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    .contact-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+    .say-hello, .social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      color: var(--accent-ink);
+      background: transparent;
+      text-decoration: none;
+    }
+    .say-hello { padding: 0 14px; border: 1px solid var(--accent-ink); font-weight: 600; transition: color .14s ease, background-color .14s ease, transform .14s ease; }
+    .say-hello:hover { color: var(--paper); background: var(--ink); transform: translateY(-2px); }
+    .social { padding: 0 7px; font: 500 11px/1.4 "IBM Plex Mono", monospace; text-decoration: underline; text-transform: uppercase; text-underline-offset: 4px; }
+    .social:hover { text-decoration-thickness: 2px; }
+    .social svg, .say-hello svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .contact :focus-visible { outline-color: var(--accent-ink); }
+    :root[data-theme="dark"] .contact :focus-visible { outline-color: var(--accent-ink); }
+    .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 17px 23px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+
+    dialog {
+      width: min(520px, calc(100% - 28px));
+      max-height: min(80vh, 620px);
+      padding: 0;
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 6px 6px 0 var(--ink);
+      opacity: 0;
+      transform: translateY(-7px);
+      overflow: auto;
+      transition: opacity .12s ease, transform .12s ease, display .12s allow-discrete, overlay .12s allow-discrete;
+    }
+    dialog[open] { opacity: 1; transform: none; }
+    @starting-style { dialog[open] { opacity: 0; transform: translateY(-7px); } }
+    dialog::backdrop { background: rgba(20, 19, 15, .58); }
+    .palette-head { padding: 15px 16px 13px; border-bottom: 1px solid var(--rule); }
+    .palette-topline { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .palette-title { margin: 0; font: 500 11px/1.4 "IBM Plex Mono", monospace; letter-spacing: .075em; text-transform: uppercase; }
+    .palette-close { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--rule); color: var(--ink); background: transparent; }
+    .palette-close svg { width: 16px; height: 16px; }
+    .search-row { display: flex; align-items: center; gap: 10px; min-width: 0; margin-top: 11px; }
+    .search-row > svg { width: 18px; height: 18px; flex: 0 0 auto; }
+    .search-row input { width: 100%; min-width: 0; min-height: 40px; border: 0; outline: 0; color: var(--ink); background: transparent; font: 18px "Bricolage Grotesque", sans-serif; }
+    .search-row input::placeholder { color: var(--muted); opacity: 1; }
+    .search-row input:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
+    :root[data-theme="dark"] .search-row input:focus-visible { outline-color: var(--accent); }
+    .palette-hint { margin-top: 5px; color: var(--muted); font: 10px/1.5 "IBM Plex Mono", monospace; }
+    .results { list-style: none; margin: 0; padding: 8px; }
+    .command { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; margin: 2px 0; padding: 0 12px; color: var(--ink); font-size: 15px; cursor: pointer; }
+    .command[aria-selected="true"], .command:hover { color: var(--paper); background: var(--ink); }
+    .command small { color: inherit; font: 10px "IBM Plex Mono", monospace; opacity: .78; }
+    .no-results { min-height: 46px; padding: 14px 12px; color: var(--muted); font: 12px/1.5 "IBM Plex Mono", monospace; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .toast { position: fixed; z-index: 5; left: 50%; bottom: 22px; max-width: calc(100% - 32px); padding: 12px 17px; color: var(--paper); background: var(--ink); font: 12px/1.4 "IBM Plex Mono", monospace; text-align: center; pointer-events: none; opacity: 0; transform: translate(-50%, 10px); transition: opacity .16s ease, transform .16s ease; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    ::view-transition-old(root) { animation: none; }
+    ::view-transition-new(root) { clip-path: circle(0 at var(--tx, 50%) var(--ty, 50%)); animation: theme-reveal .52s ease-out forwards; }
+    @keyframes theme-reveal { to { clip-path: circle(150vmax at var(--tx, 50%) var(--ty, 50%)); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      ::view-transition-new(root) { animation: none; clip-path: none; }
+    }
+    @media (max-width: 900px) {
+      .frame { width: min(calc(100% - 48px), 820px); }
+      .layout { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; row-gap: 29px; padding-top: 22px; }
+      .hero, .currently, .contact { grid-column: 1 / -1; }
+      .hero { min-height: 320px; padding: 22px 23px 24px; }
+      h1 { margin-top: 34px; font-size: clamp(66px, 11vw, 88px); }
+      .currently { min-height: 210px; padding: 21px 23px; }
+      .status-copy { max-width: 480px; margin-top: 28px; font-size: clamp(26px, 5vw, 34px); }
+      .skills, .local-time { grid-column: span 1; }
+      .time-value { font-size: clamp(31px, 5.2vw, 44px); }
+      .contact { min-height: 0; padding: 22px 23px; }
+    }
+    @media (max-width: 520px) {
+      .frame { width: calc(100% - 28px); }
+      .masthead { min-height: 68px; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 22px; height: 22px; }
+      .brand-label { font-size: 9px; letter-spacing: .04em; }
+      .header-actions { gap: 6px; }
+      .icon-button { width: 42px; height: 42px; }
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 25px; padding-top: 15px; }
+      .hero, .currently, .skills, .local-time, .contact { grid-column: 1; }
+      .hero { min-height: 0; padding: 20px 18px 22px; }
+      h1 { margin-top: 34px; font-size: clamp(42px, 14vw, 67px); line-height: .82; }
+      .role { margin-top: 19px; font-size: 10px; }
+      .summary { margin-top: 14px; font-size: 16px; }
+      .currently { min-height: 190px; padding: 19px; }
+      .status-copy { margin-top: 24px; font-size: 29px; }
+      .skills, .local-time { padding-top: 14px; }
+      .ledger { margin-top: 13px; }
+      .ledger li { min-height: 50px; font-size: 18px; }
+      .clock { margin-top: 16px; }
+      .time-value { font-size: clamp(34px, 11vw, 44px); }
+      .location-line { margin-top: 12px; padding-top: 9px; }
+      .location-line span { font-size: 10px; }
+      .contact { align-items: flex-start; flex-direction: column; gap: 16px; padding: 19px; }
+      .contact h2 { font-size: 29px; }
+      .contact-actions { justify-content: flex-start; gap: 8px; }
+      .say-hello, .social { min-height: 44px; }
+      .say-hello { padding-inline: 11px; }
+      .social { padding-inline: 5px; }
+      .email-link { font-size: 11px; }
+      .site-footer { align-items: flex-start; flex-direction: column; gap: 6px; padding-block: 14px 20px; font-size: 9px; }
+      dialog { width: calc(100% - 24px); max-height: min(82vh, 620px); }
+      .palette-head { padding: 12px; }
+      .command { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header class="masthead">
+      <a class="brand" href="#profile" aria-label="Muhammed Anas profile">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M3 3h6v18H3z M12 3h9v4h-9z M12 10h6v4h-6z M12 17h9v4h-9z"/>
+        </svg>
+        <span class="brand-label">Muhammed Anas</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-button" id="paletteOpen" type="button" aria-label="Open command palette" title="Command palette (Ctrl or Cmd + K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8.5 10.8h4.6M10.8 8.5v4.6"/></svg>
+        </button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle color theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero" id="profile" aria-labelledby="name">
+        <div class="eyebrow"><span><span class="index">01</span> / Profile</span></div>
+        <h1 id="name" aria-label="Muhammed Anas"><span>Muhammed</span><span>Anas</span></h1>
+        <p class="role" id="role">Software Engineer</p>
+        <p class="summary" id="summary">I build fast, accessible web interfaces with clean systems underneath.</p>
+      </section>
+
+      <aside class="currently" aria-labelledby="statusHeading">
+        <h2 class="eyebrow" id="statusHeading"><span><span class="index">02</span> / Currently</span></h2>
+        <p class="status-copy" id="status">Open to opportunities</p>
+      </aside>
+
+      <section class="skills" id="skills" aria-labelledby="skillsTitle">
+        <h2 class="section-title" id="skillsTitle" tabindex="-1"><span class="index">03</span> / Skills</h2>
+        <ol class="ledger" id="ledger">
+          <li><span class="num">01</span><span>TypeScript</span></li>
+          <li><span class="num">02</span><span>React</span></li>
+          <li><span class="num">03</span><span>Node.js</span></li>
+        </ol>
+      </section>
+
+      <section class="local-time" aria-labelledby="localTimeTitle">
+        <h2 class="eyebrow section-title" id="localTimeTitle"><span><span class="index">04</span> / Local time</span><span id="clockOffset">UTC +05:30</span></h2>
+        <div class="clock">
+          <time class="time-value" id="clock" aria-label="Current time in Bengaluru">—:—:—</time>
+          <div class="location-line"><span id="location">Bengaluru, India</span><span class="timezone" id="timezone">Asia/Kolkata</span></div>
+        </div>
+      </section>
+
+      <section class="contact" aria-labelledby="contactTitle">
+        <div>
+          <div class="eyebrow"><span><span class="index">05</span> / Contact</span></div>
+          <h2 id="contactTitle">Get in touch.</h2>
+          <a class="email-link" id="emailLink" href="mailto:muhammedanas0638@gmail.com">muhammedanas0638@gmail.com</a>
+        </div>
+        <div class="contact-actions">
+          <button class="say-hello" id="copyEmail" type="button">
+            <span id="copyLabel">Copy email</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/><path d="M13 7V4H4v9h3"/></svg>
+          </button>
+          <a class="social" id="github" href="https://github.com/muhammedanasmithadi" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile, opens in a new tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.08c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.29-5.27-5.72 0-1.26.45-2.29 1.19-3.1-.12-.3-.52-1.47.11-3.05 0 0 .97-.31 3.18 1.19a11 11 0 0 1 5.78 0c2.21-1.5 3.17-1.19 3.17-1.19.63 1.58.23 2.75.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.44-2.71 5.42-5.29 5.71.42.36.78 1.06.78 2.14v3.18c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></svg>
+            GitHub
+          </a>
+          <a class="social" id="linkedin" href="https://www.linkedin.com/in/muhammed-anas-mithadi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile, opens in a new tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.1 8.4h3.1v10H5.1zM6.65 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM10.4 8.4h2.97v1.37h.04c.41-.78 1.42-1.6 2.92-1.6 3.12 0 3.7 2.05 3.7 4.72v5.51h-3.08v-4.89c0-1.17-.03-2.68-1.63-2.68-1.63 0-1.88 1.27-1.88 2.59v4.98H10.4z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>© <span id="year"></span> <span id="footerName">Muhammed Anas</span></span><span>Command palette · Ctrl / Cmd + K</span></footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="palette" aria-labelledby="paletteTitle" aria-modal="true">
+    <div class="palette-head">
+      <div class="palette-topline">
+        <h2 class="palette-title" id="paletteTitle">Command palette</h2>
+        <button class="palette-close" id="paletteClose" type="button" aria-label="Close command palette">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+        </button>
+      </div>
+      <div class="search-row">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+        <input id="query" type="text" role="combobox" aria-label="Filter commands" aria-expanded="false" aria-controls="commandList" aria-autocomplete="list" aria-describedby="paletteHint" placeholder="Type a command…" autocomplete="off">
+      </div>
+      <div class="palette-hint" id="paletteHint">Use Up / Down to navigate · Enter to select · Esc to close</div>
+    </div>
+    <ul class="results" id="commandList" role="listbox" aria-label="Commands"></ul>
+  </dialog>
+
+  <script>
+    const CONFIG = {
+      name: "Muhammed Anas",
+      role: "Software Engineer",
+      skills: ["TypeScript", "React", "Node.js"],
+      summary: "I build fast, accessible web interfaces with clean systems underneath.",
+      status: "Open to opportunities",
+      city: "Bengaluru",
+      country: "India",
+      timeZone: "Asia/Kolkata",
+      email: "muhammedanas0638@gmail.com",
+      github: "https://github.com/muhammedanasmithadi",
+      linkedin: "https://www.linkedin.com/in/muhammed-anas-mithadi",
+      profileUrl: "https://muhammedanasmithadi.github.io/avefold-assignment/"
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const root = document.documentElement;
+    const themeButton = $("#themeToggle");
+    const sunIcon = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+    const moonIcon = '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/>';
+
+    const nameParts = CONFIG.name.trim().split(/\s+/);
+    const heading = $("#name");
+    heading.setAttribute("aria-label", CONFIG.name.trim().replace(/\s+/g, " "));
+    heading.replaceChildren(...nameParts.flatMap((part, index) => {
+      const span = document.createElement("span");
+      span.textContent = part;
+      return index ? [document.createTextNode(" "), span] : [span];
+    }));
+    document.title = `${CONFIG.name} — ${CONFIG.role}`;
+    $('meta[name="description"]').content = `${CONFIG.name} — ${CONFIG.role}. ${CONFIG.summary}`;
+    $("#footerName").textContent = CONFIG.name;
+    $("#year").textContent = new Date().getFullYear();
+    $("#role").textContent = CONFIG.role;
+    $("#summary").textContent = CONFIG.summary;
+    $("#status").textContent = CONFIG.status;
+    $("#location").textContent = `${CONFIG.city}, ${CONFIG.country}`;
+    $("#timezone").textContent = CONFIG.timeZone;
+    $("#clock").setAttribute("aria-label", `Current time in ${CONFIG.city}`);
+    $("#emailLink").textContent = CONFIG.email;
+    $("#emailLink").href = `mailto:${CONFIG.email}`;
+    $("#emailLink").setAttribute("aria-label", `Email ${CONFIG.name} at ${CONFIG.email}`);
+    $("#github").href = CONFIG.github;
+    $("#linkedin").href = CONFIG.linkedin;
+    $("#github").setAttribute("aria-label", `GitHub profile for ${CONFIG.name}, opens in a new tab`);
+    $("#linkedin").setAttribute("aria-label", `LinkedIn profile for ${CONFIG.name}, opens in a new tab`);
+    $("#ledger").replaceChildren(...CONFIG.skills.map((skill, index) => {
+      const row = document.createElement("li");
+      const number = document.createElement("span");
+      const label = document.createElement("span");
+      number.className = "num";
+      number.textContent = String(index + 1).padStart(2, "0");
+      label.textContent = skill;
+      row.append(number, label);
+      return row;
+    }));
+
+    function syncTheme() {
+      const dark = root.dataset.theme === "dark";
+      $("#themeIcon").innerHTML = dark ? sunIcon : moonIcon;
+      themeButton.setAttribute("aria-pressed", String(dark));
+      $('meta[name="theme-color"]').content = dark ? "#12110F" : "#F3EFE6";
+    }
+    syncTheme();
+    function toggleTheme() {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      const apply = () => {
+        root.dataset.theme = next;
+        try { localStorage.setItem("anas-theme", next); } catch {}
+        syncTheme();
+      };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches || !document.startViewTransition) {
+        apply();
+        return;
+      }
+      const rect = themeButton.getBoundingClientRect();
+      root.style.setProperty("--tx", `${rect.left + rect.width / 2}px`);
+      root.style.setProperty("--ty", `${rect.top + rect.height / 2}px`);
+      document.startViewTransition(apply);
+    }
+    themeButton.addEventListener("click", toggleTheme);
+
+    const timeFormatter = new Intl.DateTimeFormat("en-IN", {
+      timeZone: CONFIG.timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23"
+    });
+    const clock = $("#clock");
+    const offsetFormatter = new Intl.DateTimeFormat("en-US", { timeZone: CONFIG.timeZone, timeZoneName: "longOffset" });
+    $("#clockOffset").textContent = offsetFormatter.formatToParts(new Date()).find((part) => part.type === "timeZoneName").value.replace(/^GMT/, "UTC ");
+    function updateClock() {
+      if (document.hidden) return;
+      const now = new Date();
+      clock.textContent = timeFormatter.format(now);
+      clock.dateTime = now.toISOString();
+    }
+    let clockTimer = null;
+    function startClock() {
+      if (clockTimer || document.hidden) return;
+      updateClock();
+      clockTimer = setInterval(updateClock, 1000);
+    }
+    function stopClock() {
+      clearInterval(clockTimer);
+      clockTimer = null;
+    }
+    startClock();
+    document.addEventListener("visibilitychange", () => document.hidden ? stopClock() : startClock());
+
+    const hero = $("#profile");
+    const spotlightMedia = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let spotlightFrame = 0;
+    const moveSpotlight = (event) => {
+      if (spotlightFrame) return;
+      spotlightFrame = requestAnimationFrame(() => {
+        const rect = hero.getBoundingClientRect();
+        hero.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+        hero.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+        spotlightFrame = 0;
+      });
+    };
+    const resetSpotlight = () => {
+      if (spotlightFrame) cancelAnimationFrame(spotlightFrame);
+      spotlightFrame = 0;
+      hero.style.setProperty("--spot-x", "-999px");
+      hero.style.setProperty("--spot-y", "-999px");
+    };
+    function setSpotlight(enabled) {
+      if (enabled) {
+        hero.addEventListener("pointermove", moveSpotlight);
+        hero.addEventListener("pointerleave", resetSpotlight);
+      } else {
+        hero.removeEventListener("pointermove", moveSpotlight);
+        hero.removeEventListener("pointerleave", resetSpotlight);
+        resetSpotlight();
+      }
+    }
+    setSpotlight(spotlightMedia.matches);
+    spotlightMedia.addEventListener("change", (event) => setSpotlight(event.matches));
+
+    const toast = $("#toast");
+    let toastTimer = null;
+    let copyStateTimer = null;
+    function showToast(message, duration = 2200) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), duration);
+    }
+    async function copyText(text, message, emailAction = false) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(message);
+        if (emailAction) {
+          $("#copyLabel").textContent = "Copied";
+          clearTimeout(copyStateTimer);
+          copyStateTimer = setTimeout(() => { $("#copyLabel").textContent = "Copy email"; }, 2200);
+        }
+      } catch {
+        showToast(emailAction ? `Clipboard unavailable. Email ${CONFIG.name} at ${CONFIG.email}.` : "Clipboard unavailable. Please try again.", 3000);
+      }
+    }
+    $("#copyEmail").addEventListener("click", () => copyText(CONFIG.email, "Email copied", true));
+
+    function getShareUrl() {
+      if (CONFIG.profileUrl.trim()) {
+        try {
+          const configuredUrl = new URL(CONFIG.profileUrl);
+          return configuredUrl.protocol === "https:" ? configuredUrl.href : null;
+        } catch { return null; }
+      }
+      if (location.protocol !== "https:") return null;
+      const url = new URL(location.href);
+      url.username = "";
+      url.password = "";
+      url.search = "";
+      url.hash = "";
+      return url.href;
+    }
+
+    const dialog = $("#palette");
+    const query = $("#query");
+    const commandList = $("#commandList");
+    const commands = [
+      { label: "Toggle theme", category: "Appearance", keywords: "dark light color mode", action: "theme" },
+      { label: "Copy email", category: "Contact", keywords: "mail address hello", action: "email" },
+      ...(getShareUrl() ? [{ label: "Copy profile link", category: "Share", keywords: "url website page", action: "link" }] : []),
+      { label: "Jump to Skills", category: "Navigate", keywords: "stack tools typescript react node", action: "skills" },
+      { label: "Open GitHub", category: "Social", keywords: "code repository", action: "github" },
+      { label: "Open LinkedIn", category: "Social", keywords: "network profile", action: "linkedin" }
+    ];
+    let filteredCommands = [];
+    let activeCommand = 0;
+    function renderCommands() {
+      const search = query.value.trim().toLowerCase();
+      filteredCommands = commands.filter((command) => `${command.label} ${command.category} ${command.keywords}`.toLowerCase().includes(search));
+      activeCommand = Math.min(activeCommand, Math.max(0, filteredCommands.length - 1));
+      if (filteredCommands.length) {
+        commandList.replaceChildren(...filteredCommands.map((command, index) => {
+          const item = document.createElement("li");
+          const label = document.createElement("span");
+          const category = document.createElement("small");
+          item.className = "command";
+          item.id = `option-${index}`;
+          item.setAttribute("role", "option");
+          item.setAttribute("aria-selected", String(index === activeCommand));
+          item.dataset.index = String(index);
+          label.textContent = command.label;
+          category.textContent = command.category;
+          item.append(label, category);
+          return item;
+        }));
+        query.setAttribute("aria-activedescendant", `option-${activeCommand}`);
+      } else {
+        const empty = document.createElement("li");
+        empty.className = "no-results";
+        empty.setAttribute("role", "option");
+        empty.setAttribute("aria-selected", "false");
+        empty.setAttribute("aria-disabled", "true");
+        empty.textContent = "No matching commands";
+        commandList.replaceChildren(empty);
+        query.removeAttribute("aria-activedescendant");
+      }
+    }
+    function closePalette() {
+      if (dialog.open) dialog.close();
+      query.value = "";
+      activeCommand = 0;
+      query.setAttribute("aria-expanded", "false");
+      renderCommands();
+    }
+    function runCommand(index) {
+      const action = filteredCommands[index]?.action;
+      if (!action) return;
+      closePalette();
+      if (action === "theme") toggleTheme();
+      if (action === "email") copyText(CONFIG.email, "Email copied", true);
+      if (action === "link") {
+        const shareUrl = getShareUrl();
+        if (shareUrl) copyText(shareUrl, "Profile link copied");
+        else showToast("Set a public profile URL in CONFIG before sharing.", 3000);
+      }
+      if (action === "skills") {
+        const heading = $("#skillsTitle");
+        requestAnimationFrame(() => {
+          heading.focus({ preventScroll: true });
+          heading.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        });
+      }
+      if (action === "github" || action === "linkedin") window.open(CONFIG[action], "_blank", "noopener,noreferrer");
+    }
+    $("#paletteOpen").addEventListener("click", () => {
+      if (dialog.open) return;
+      dialog.showModal();
+      query.setAttribute("aria-expanded", "true");
+      renderCommands();
+      query.focus();
+    });
+    $("#paletteClose").addEventListener("click", closePalette);
+    document.addEventListener("keydown", (event) => {
+      if (event.isComposing || event.keyCode === 229) return;
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (!dialog.open) $("#paletteOpen").click();
+        else query.focus();
+      }
+      if (!dialog.open) return;
+      if (event.key === "Tab") {
+        const focusable = [$("#paletteClose"), query];
+        const currentIndex = focusable.indexOf(document.activeElement);
+        const nextIndex = currentIndex < 0
+          ? event.shiftKey ? focusable.length - 1 : 0
+          : (currentIndex + (event.shiftKey ? -1 : 1) + focusable.length) % focusable.length;
+        event.preventDefault();
+        focusable[nextIndex].focus();
+        return;
+      }
+      if (document.activeElement !== query) return;
+      if (event.key === "ArrowDown" && filteredCommands.length) {
+        event.preventDefault();
+        activeCommand = (activeCommand + 1) % filteredCommands.length;
+        renderCommands();
+      } else if (event.key === "ArrowUp" && filteredCommands.length) {
+        event.preventDefault();
+        activeCommand = (activeCommand - 1 + filteredCommands.length) % filteredCommands.length;
+        renderCommands();
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        runCommand(activeCommand);
+      }
+    });
+    query.addEventListener("input", () => { activeCommand = 0; renderCommands(); });
+    commandList.addEventListener("click", (event) => {
+      const option = event.target.closest("[data-index]");
+      if (option) runCommand(Number(option.dataset.index));
+    });
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) closePalette(); });
+    dialog.addEventListener("close", () => {
+      query.value = "";
+      activeCommand = 0;
+      query.setAttribute("aria-expanded", "false");
+      renderCommands();
+    });
+
+    renderCommands();
+  </script>
+</body>
+</html>
